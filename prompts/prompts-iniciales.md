@@ -32,3 +32,7 @@ Check the ‘agents’ file in the backend project to view the available endpoin
 ## Prompt 5- SDD step 4: plan
 
 /speckit.plan
+
+## Prompt 6- SDD step 5: tasks
+
+/speckit.tasks
