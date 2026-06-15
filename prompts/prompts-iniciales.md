@@ -25,6 +25,10 @@ Some of the requirements are:
 
 Check the ‘agents’ file in the backend project to view the available endpoints for obtaining the data required to implement the described functionality.
 
-## Prompt 3 - SDD step 3: clarify
+## Prompt 4- SDD step 3: clarify
 
 /speckit.clarify
+
+## Prompt 5- SDD step 4: plan
+
+/speckit.plan

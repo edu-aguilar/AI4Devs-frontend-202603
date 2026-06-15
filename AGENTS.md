@@ -1,10 +1,5 @@
 <!-- SPECKIT START -->
-
 For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the following:
-
-[AGENTS.md frontend](./frontend/AGENTS.md)
-<br>
-[AGENTS.md backend](./backend/AGENTS.md)
-
+shell commands, and other important information, read the implementation
+plan at `specs/001-position-candidates-kanban/plan.md`
 <!-- SPECKIT END -->
