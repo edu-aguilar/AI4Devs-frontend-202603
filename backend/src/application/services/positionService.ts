@@ -33,6 +33,21 @@ export const getCandidatesByPositionService = async (positionId: number) => {
     }
 };
 
+export const getAllPositionsService = async () => {
+    const positions = await prisma.position.findMany({
+        select: {
+            id: true,
+            title: true,
+            status: true,
+            location: true,
+            applicationDeadline: true,
+            employmentType: true,
+        },
+        orderBy: { id: 'asc' },
+    });
+    return positions;
+};
+
 export const getInterviewFlowByPositionService = async (positionId: number) => {
     const positionWithInterviewFlow = await prisma.position.findUnique({
         where: { id: positionId },

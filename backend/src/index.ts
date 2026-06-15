@@ -4,6 +4,7 @@ import { PrismaClient } from '@prisma/client';
 import dotenv from 'dotenv';
 import candidateRoutes from './routes/candidateRoutes';
 import positionRoutes from './routes/positionRoutes';
+import { getAllPositions } from './presentation/controllers/positionController';
 import { uploadFile } from './application/services/fileUploadService';
 import cors from 'cors';
 
@@ -42,6 +43,9 @@ app.use('/candidates', candidateRoutes);
 
 // Route for file uploads
 app.post('/upload', uploadFile);
+
+// Route to list all positions
+app.get('/positions', getAllPositions);
 
 // Route to get candidates by position
 app.use('/position', positionRoutes);

@@ -1,20 +1,88 @@
-import React from 'react';
-import { Card, Container, Row, Col, Form, Button } from 'react-bootstrap';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Card, Container, Row, Col, Form, Button, Spinner, Alert } from 'react-bootstrap';
+import { fetchPositions } from '../services/candidateService';
 
 type Position = {
+    id: number;
     title: string;
-    manager: string;
-    deadline: string;
-    status: 'Abierto' | 'Contratado' | 'Cerrado' | 'Borrador';
+    status: string;
+    location: string;
+    applicationDeadline: string;
+    employmentType: string;
 };
 
-const mockPositions: Position[] = [
-    { title: 'Senior Backend Engineer', manager: 'John Doe', deadline: '2024-12-31', status: 'Abierto' },
-    { title: 'Junior Android Engineer', manager: 'Jane Smith', deadline: '2024-11-15', status: 'Contratado' },
-    { title: 'Product Manager', manager: 'Alex Jones', deadline: '2024-07-31', status: 'Borrador' }
-];
+const statusBadgeVariant = (status: string): string => {
+    switch (status.toLowerCase()) {
+        case 'open': return 'warning';
+        case 'filled':
+        case 'contratado': return 'success';
+        case 'closed':
+        case 'cerrado': return 'danger';
+        case 'draft':
+        case 'borrador': return 'secondary';
+        default: return 'warning';
+    }
+};
+
+const translateStatus = (status: string): string => {
+    switch (status.toLowerCase()) {
+        case 'open': return 'Abierto';
+        case 'filled': return 'Contratado';
+        case 'closed': return 'Cerrado';
+        case 'draft': return 'Borrador';
+        default: return status;
+    }
+};
 
 const Positions: React.FC = () => {
+    const navigate = useNavigate();
+    const [positions, setPositions] = useState<Position[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const loadPositions = async () => {
+            setLoading(true);
+            setError(null);
+            try {
+                const data = await fetchPositions();
+                setPositions(data);
+            } catch (err) {
+                setError(err instanceof Error ? err.message : 'Failed to load positions');
+            } finally {
+                setLoading(false);
+            }
+        };
+        loadPositions();
+    }, []);
+
+    const formatDate = (dateStr: string): string => {
+        if (!dateStr) return 'N/A';
+        return new Date(dateStr).toLocaleDateString();
+    };
+
+    if (loading) {
+        return (
+            <Container className="d-flex justify-content-center align-items-center" style={{ minHeight: '60vh' }}>
+                <Spinner animation="border" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                </Spinner>
+            </Container>
+        );
+    }
+
+    if (error) {
+        return (
+            <Container className="mt-5">
+                <Alert variant="danger">
+                    <Alert.Heading>Error</Alert.Heading>
+                    <p>{error}</p>
+                </Alert>
+            </Container>
+        );
+    }
+
     return (
         <Container className="mt-5">
             <h2 className="text-center mb-4">Posiciones</h2>
@@ -44,26 +112,32 @@ const Positions: React.FC = () => {
                 </Col>
             </Row>
             <Row>
-                {mockPositions.map((position, index) => (
-                    <Col md={4} key={index} className="mb-4">
-                        <Card className="shadow-sm">
-                            <Card.Body>
-                                <Card.Title>{position.title}</Card.Title>
-                                <Card.Text>
-                                    <strong>Manager:</strong> {position.manager}<br />
-                                    <strong>Deadline:</strong> {position.deadline}
-                                </Card.Text>
-                                <span className={`badge ${position.status === 'Abierto' ? 'bg-warning' : position.status === 'Contratado' ? 'bg-success' : position.status === 'Borrador' ? 'bg-secondary' : 'bg-warning'} text-white`}>
-                                    {position.status}
-                                </span>
-                                <div className="d-flex justify-content-between mt-3">
-                                    <Button variant="primary">Ver proceso</Button>
-                                    <Button variant="secondary">Editar</Button>
-                                </div>
-                            </Card.Body>
-                        </Card>
-                    </Col>
-                ))}
+                {positions.length === 0 ? (
+                    <p className="text-center text-muted">No positions available</p>
+                ) : (
+                    positions.map((position) => (
+                        <Col md={4} key={position.id} className="mb-4">
+                            <Card className="shadow-sm">
+                                <Card.Body>
+                                    <Card.Title>{position.title}</Card.Title>
+                                    <Card.Text>
+                                        <strong>Location:</strong> {position.location}<br />
+                                        <strong>Deadline:</strong> {formatDate(position.applicationDeadline)}
+                                    </Card.Text>
+                                    <span className={`badge ${statusBadgeVariant(position.status)} text-white`}>
+                                        {translateStatus(position.status)}
+                                    </span>
+                                    <div className="d-flex justify-content-between mt-3">
+                                        <Button variant="primary" onClick={() => navigate(`/positions/${position.id}`)}>
+                                            Ver proceso
+                                        </Button>
+                                        <Button variant="secondary">Editar</Button>
+                                    </div>
+                                </Card.Body>
+                            </Card>
+                        </Col>
+                    ))
+                )}
             </Row>
         </Container>
     );

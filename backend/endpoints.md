@@ -186,6 +186,31 @@ Upload a CV file.
 
 ---
 
+## GET /positions
+
+Retrieve all positions with key details.
+
+**Response `200`:**
+```json
+[
+  {
+    "id": 1,
+    "title": "Senior Full-Stack Engineer",
+    "status": "Open",
+    "location": "Remote",
+    "applicationDeadline": "2024-12-31T00:00:00.000Z",
+    "employmentType": "Full-time"
+  }
+]
+```
+
+**Error responses:**
+| Code | Body                                           |
+|------|------------------------------------------------|
+| 500  | `{ "message": "Error retrieving positions", "error": "..." }` |
+
+---
+
 ## GET /position/:id/candidates
 
 Get all candidates who applied to a specific position with their interview step and average score.

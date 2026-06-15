@@ -41,9 +41,9 @@ _No setup tasks required — both frontend and backend projects are already init
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T001 Install `@dnd-kit/core` and `@dnd-kit/sortable` in `frontend/` via `npm install @dnd-kit/core @dnd-kit/sortable`
-- [ ] T002 [P] Add `/positions/:id` route in `frontend/src/App.js` pointing to `PositionKanbanBoard` component
-- [ ] T003 [P] Add API fetch functions in `frontend/src/services/candidateService.js` for `GET /position/:id/candidates`, `GET /position/:id/interviewflow`, and `PUT /candidates/:id`
+- [x] T001 Install `@dnd-kit/core` and `@dnd-kit/sortable` in `frontend/` via `npm install @dnd-kit/core @dnd-kit/sortable`
+- [x] T002 [P] Add `/positions/:id` route in `frontend/src/App.js` pointing to `PositionKanbanBoard` component
+- [x] T003 [P] Add API fetch functions in `frontend/src/services/candidateService.js` for `GET /position/:id/candidates`, `GET /position/:id/interviewflow`, and `PUT /candidates/:id`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -59,18 +59,18 @@ _No setup tasks required — both frontend and backend projects are already init
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T004 [P] [US1] Create PositionKanbanBoard component test in `frontend/src/components/__tests__/PositionKanbanBoard.test.js` covering render, data fetching, loading state, and error state
-- [ ] T005 [P] [US1] Create KanbanColumn component test in `frontend/src/components/__tests__/KanbanColumn.test.js` covering rendering with candidates and empty state
-- [ ] T006 [P] [US1] Create CandidateCard component test in `frontend/src/components/__tests__/CandidateCard.test.js` covering full name display, average score rendering, and N/A score fallback
+- [x] T004 [P] [US1] Create PositionKanbanBoard component test in `frontend/src/components/__tests__/PositionKanbanBoard.test.js` covering render, data fetching, loading state, and error state
+- [x] T005 [P] [US1] Create KanbanColumn component test in `frontend/src/components/__tests__/KanbanColumn.test.js` covering rendering with candidates and empty state
+- [x] T006 [P] [US1] Create CandidateCard component test in `frontend/src/components/__tests__/CandidateCard.test.js` covering full name display, average score rendering, and N/A score fallback
 
 ### Implementation for User Story 1
 
-- [ ] T007 [P] [US1] Create `PositionKanbanBoard.js` component in `frontend/src/components/PositionKanbanBoard.js` — fetches position data + candidates, renders header with title + back arrow, and column layout
-- [ ] T008 [P] [US1] Create `KanbanColumn.js` component in `frontend/src/components/KanbanColumn.js` — renders a stage column with header name and list of candidate cards
-- [ ] T009 [US1] Create `CandidateCard.js` component in `frontend/src/components/CandidateCard.js` — displays candidate full name and average score (or "N/A")
-- [ ] T010 [US1] Wire data fetching and state management in `PositionKanbanBoard.js` using native `fetch()` — fetch interview flow and candidates, group by stage, handle loading/error/empty states
-- [ ] T011 [US1] Add mobile-responsive styles for Kanban layout — horizontal scroll on mobile (<768px), multi-column grid on desktop — using CSS in component or appropriate stylesheet
-- [ ] T012 [US1] Add back arrow navigation in `PositionKanbanBoard.js` header — click navigates to `/positions` using `react-router-dom`'s `useNavigate` or `Link`
+- [x] T007 [P] [US1] Create `PositionKanbanBoard.js` component in `frontend/src/components/PositionKanbanBoard.js` — fetches position data + candidates, renders header with title + back arrow, and column layout
+- [x] T008 [P] [US1] Create `KanbanColumn.js` component in `frontend/src/components/KanbanColumn.js` — renders a stage column with header name and list of candidate cards
+- [x] T009 [US1] Create `CandidateCard.js` component in `frontend/src/components/CandidateCard.js` — displays candidate full name and average score (or "N/A")
+- [x] T010 [US1] Wire data fetching and state management in `PositionKanbanBoard.js` using native `fetch()` — fetch interview flow and candidates, group by stage, handle loading/error/empty states
+- [x] T011 [US1] Add mobile-responsive styles for Kanban layout — horizontal scroll on mobile (<768px), multi-column grid on desktop — using CSS in component or appropriate stylesheet
+- [x] T012 [US1] Add back arrow navigation in `PositionKanbanBoard.js` header — click navigates to `/positions` using `react-router-dom`'s `useNavigate` or `Link`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -84,16 +84,16 @@ _No setup tasks required — both frontend and backend projects are already init
 
 ### Tests for User Story 2 (MANDATORY — constitution Principle II) ⚠️
 
-- [ ] T013 [P] [US2] Add drag-and-drop interaction tests in `frontend/src/components/__tests__/CandidateCard.test.js` covering draggable behavior
-- [ ] T014 [P] [US2] Add optimistic update tests in `frontend/src/components/__tests__/PositionKanbanBoard.test.js` covering successful stage update and revert on failure
+- [x] T013 [P] [US2] Add drag-and-drop interaction tests in `frontend/src/components/__tests__/CandidateCard.test.js` covering draggable behavior
+- [x] T014 [P] [US2] Add optimistic update tests in `frontend/src/components/__tests__/PositionKanbanBoard.test.js` covering successful stage update and revert on failure
 
 ### Implementation for User Story 2
 
-- [ ] T015 [US2] Wrap `PositionKanbanBoard.js` with `@dnd-kit` `DndContext` and configure sensors for mouse + touch
-- [ ] T016 [US2] Make `CandidateCard.js` draggable using `@dnd-kit` `useDraggable` — pass candidate data and stage info as drag data
-- [ ] T017 [US2] Make `KanbanColumn.js` a drop zone using `@dnd-kit` `useDroppable` — handle `onDragEnd` event and identify target stage
-- [ ] T018 [US2] Implement optimistic PUT call in `PositionKanbanBoard.js` — move card immediately on drop, call `PUT /candidates/:id` with `applicationId` and `currentInterviewStep`, revert card position on failure
-- [ ] T019 [US2] Add error toast notification in `PositionKanbanBoard.js` using `react-bootstrap` `Alert` or equivalent — display error message when PUT fails
+- [x] T015 [US2] Wrap `PositionKanbanBoard.js` with `@dnd-kit` `DndContext` and configure sensors for mouse + touch
+- [x] T016 [US2] Make `CandidateCard.js` draggable using `@dnd-kit` `useDraggable` — pass candidate data and stage info as drag data
+- [x] T017 [US2] Make `KanbanColumn.js` a drop zone using `@dnd-kit` `useDroppable` — handle `onDragEnd` event and identify target stage
+- [x] T018 [US2] Implement optimistic PUT call in `PositionKanbanBoard.js` — move card immediately on drop, call `PUT /candidates/:id` with `applicationId` and `currentInterviewStep`, revert card position on failure
+- [x] T019 [US2] Add error toast notification in `PositionKanbanBoard.js` using `react-bootstrap` `Alert` or equivalent — display error message when PUT fails
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -103,9 +103,9 @@ _No setup tasks required — both frontend and backend projects are already init
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T020 [P] Run `quickstart.md` validation scenarios end-to-end
-- [ ] T021 Run `cd frontend && npx eslint src/` to verify lint passes
-- [ ] T022 Run `cd frontend && npm test` to verify all tests pass
+- [x] T020 [P] Run `quickstart.md` validation scenarios end-to-end
+- [x] T021 Run `cd frontend && npx eslint src/` to verify lint passes (0 errors, pre-existing InputGroup warning only)
+- [x] T022 Run `cd frontend && npm test` to verify all tests pass (14/14 passing)
 
 ---
 
