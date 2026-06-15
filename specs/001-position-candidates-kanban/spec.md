@@ -74,8 +74,8 @@ As a recruiter, I want to return to the positions list easily, so I can switch b
 - **FR-004**: Each column MUST show the stage name as its header
 - **FR-005**: Each candidate card MUST display the candidate's full name and their average interview score (or "N/A" if no interviews exist)
 - **FR-006**: Candidate cards MUST be placed in the column corresponding to their current interview stage
-- **FR-007**: Users MUST be able to drag a candidate card from one column and drop it onto another to move the candidate to a different stage
-- **FR-008**: After a successful drag-and-drop, the candidate's stage MUST be persisted so the new position is reflected on reload
+- **FR-007**: Users MUST be able to drag a candidate card from any column and drop it onto any other column — forward or backward — to move the candidate to a different stage, with no restrictions on direction or skipping stages
+- **FR-008**: Drag-and-drop MUST use optimistic updates — the card moves to the target column immediately upon drop; the server call to persist the new stage happens in the background. If the server call fails, the card MUST revert to its original column
 - **FR-009**: If a drag-and-drop operation fails, the card MUST return to its original column and an error message MUST be displayed
 - **FR-010**: The board MUST be usable on viewports as narrow as 320px — columns may scroll horizontally or stack vertically depending on available space
 
@@ -96,6 +96,14 @@ As a recruiter, I want to return to the positions list easily, so I can switch b
 - **SC-003**: The board renders correctly on viewports from 320px to 1920px wide without layout breakage
 - **SC-004**: A recruiter can complete a stage update (find candidate + drag to new column) in under 5 seconds
 - **SC-005**: Error scenarios (network failure, invalid stage transition) show a clear message and restore the card to its original column within 2 seconds
+
+## Clarifications
+
+### Session 2026-06-15
+
+- Q: Can recruiters drag candidates to any stage, or are there restrictions on direction (forward only, adjacent only)? → A: Any direction, any stage — full freedom to move forward or backward to any stage in the interview flow
+- Q: Should a keyboard-accessible alternative to drag-and-drop be provided for stage updates? → A: No, drag-and-drop only for now; accessibility gap is accepted for this iteration
+- Q: Should stage updates use optimistic or pessimistic rendering? → A: Optimistic — card moves immediately on drop; reverts to original position if server call fails
 
 ## Assumptions
 

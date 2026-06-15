@@ -24,3 +24,7 @@ Some of the requirements are:
 - Mobile-first design techniques must be applied so that this new screen is functional on both mobile and desktop.
 
 Check the ‘agents’ file in the backend project to view the available endpoints for obtaining the data required to implement the described functionality.
+
+## Prompt 3 - SDD step 3: clarify
+
+/speckit.clarify
